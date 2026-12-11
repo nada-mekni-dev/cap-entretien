@@ -1,0 +1,30 @@
+# Équivalent Bitbucket Pipelines (si votre dépôt est sur Bitbucket)
+image: python:3.11
+
+definitions:
+  steps:
+    - step: &test
+        name: Lint et tests
+        caches: [pip]
+        script:
+          - pip install -r requirements.txt -r requirements-dev.txt
+          - ruff check .
+          - python -m pytest -q
+    - step: &docker
+        name: Build de l'image Docker
+        services: [docker]
+        script:
+          - docker build -t cap-entretien:$BITBUCKET_COMMIT .
+          # Publication (variables DOCKERHUB_USER / DOCKERHUB_PASS à définir dans Repository variables) :
+          # - echo $DOCKERHUB_PASS | docker login -u $DOCKERHUB_USER --password-stdin
+          # - docker tag cap-entretien:$BITBUCKET_COMMIT $DOCKERHUB_USER/cap-entretien:latest
+          # - docker push $DOCKERHUB_USER/cap-entretien:latest
+
+pipelines:
+  pull-requests:
+    "**":
+      - step: *test
+  branches:
+    main:
+      - step: *test
+      - step: *docker

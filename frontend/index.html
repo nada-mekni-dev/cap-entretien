@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cap Entretien — Votre coach d'entretien</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;600&family=Public+Sans:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F1F3F7;--card:#fff;--ink:#14213D;--mute:#5B6780;--line:#DCE1EB;--acc:#2547D0;--acc-soft:#E6ECFD;--ok:#1F8A70;--warn:#B7791F;--bad:#C0392B;
+--serif:'Newsreader',Georgia,serif;--sans:'Public Sans',system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;letter-spacing:-.01em}
+header{background:var(--ink);color:#fff;padding:14px 28px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-family:var(--serif);font-size:22px}.brand small{font:400 13px var(--sans);opacity:.65;margin-left:12px}
+.steps{display:flex;gap:6px;font-size:13px}.steps span{padding:5px 14px;border-radius:99px;opacity:.55}.steps .on{background:#fff;color:var(--ink);opacity:1;font-weight:600}
+main{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+label{display:block;font-weight:600;margin-bottom:6px;font-size:14px}
+textarea,select,input[type=number]{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+textarea{min-height:200px;resize:vertical}textarea.invalid{border-color:var(--bad);box-shadow:0 0 0 3px #C0392B22}
+textarea:focus,select:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.file{border:1.5px dashed #AEB8CD;border-radius:8px;padding:12px;margin-bottom:10px;font-size:14px;color:var(--mute)}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}
+button{font:600 14px var(--sans);border:0;border-radius:8px;padding:11px 20px;cursor:pointer;background:var(--acc);color:#fff}
+button:hover{background:#1B37A8}button.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}button.ghost:hover{background:var(--bg)}
+button:disabled{opacity:.5;cursor:wait}.hide{display:none!important}
+.err{display:flex;gap:12px;align-items:flex-start;background:#FDF1EF;border:1px solid #F3C9C3;border-left:4px solid var(--bad);color:#6E2219;padding:12px 14px;border-radius:8px;margin-top:14px;font-size:14px}
+.err svg{flex:none;margin-top:1px;color:var(--bad)}.err b{display:block;color:var(--bad);margin-bottom:2px}
+.err .x,.err .x:hover{margin-left:auto;background:none;color:#6E2219;padding:0 4px;font-size:20px;line-height:1;opacity:.6}.err .x:hover{opacity:1}
+.intro{margin-bottom:22px}.intro h1{font-size:34px}.intro p{color:var(--mute);max-width:620px;margin:6px 0 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tag{padding:3px 10px;border-radius:99px;font-size:13px;background:var(--acc-soft);color:var(--acc)}
+.tag.miss{background:#FBEAE8;color:var(--bad)}.tag.ok{background:#E3F4EE;color:var(--ok)}
+.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:start}
+.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);transition:width .4s}
+.topline{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;margin-bottom:8px}
+.chat{display:flex;flex-direction:column;gap:14px;max-height:52vh;overflow:auto;padding:4px 2px 12px}
+.msg{max-width:88%;padding:12px 16px;border-radius:12px}.msg.r{background:var(--acc-soft);border-top-left-radius:2px}
+.msg.u{background:var(--ink);color:#fff;align-self:flex-end;border-top-right-radius:2px}
+.msg small{display:block;opacity:.65;font-size:12px;margin-bottom:3px}
+.reply{border-top:1px solid var(--line);padding-top:14px;margin-top:6px}.reply textarea{min-height:110px}
+.row{display:flex;gap:10px;margin-top:10px;align-items:center}.row .sp{flex:1}
+.mic.rec{background:var(--bad);color:#fff;border-color:var(--bad)}
+.crit{margin:14px 0}.crit .h{display:flex;justify-content:space-between;font-weight:600;font-size:14px;margin-bottom:5px}
+.crit p{margin:6px 0 0;font-size:14px;color:var(--mute)}.crit p b{color:var(--ink)}
+.empty{color:var(--mute);text-align:center;padding:48px 16px}
+.model{background:var(--bg);border-left:3px solid var(--acc);padding:10px 14px;border-radius:0 8px 8px 0;font-size:14px;margin-top:14px}
+.hero{display:grid;grid-template-columns:260px 1fr;gap:28px;align-items:center}
+.score{font-family:var(--serif);font-size:60px;line-height:1}.score small{font-size:20px;color:var(--mute)}
+ul.clean{margin:8px 0 0;padding-left:18px}ul.clean li{margin:5px 0}
+details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid #fff6;border-top-color:#fff;border-radius:50%;animation:s .8s linear infinite;vertical-align:-2px;margin-right:8px}
+@keyframes s{to{transform:rotate(360deg)}}
+@media(max-width:860px){.grid2,.layout,.hero,.opts{grid-template-columns:1fr}.steps{display:none}}
+body.ar .chat,body.ar #fb,body.ar #repBody,body.ar #gapSum,body.ar textarea#ans{direction:rtl;text-align:right;font-family:'Noto Naskh Arabic','Public Sans',serif;font-size:16px;line-height:1.8}
+body.ar #repBody svg{direction:ltr}body.ar .row{direction:ltr}
+@media print{header,.noprint{display:none}body{background:#fff}.card{border:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="brand">Cap Entretien<small>Coach d'entretien propulsé par l'IA</small></div>
+<div class="steps"><span id="s1" class="on">Préparation</span><span id="s2">Entretien</span><span id="s3">Bilan</span></div></header>
+<main>
+<!-- 1. PRÉPARATION -->
+<section id="setup">
+<div class="intro"><h1>Préparez votre prochain entretien</h1>
+<p>Déposez votre CV et l'offre visée. Le recruteur virtuel pose des questions adaptées, puis vous remet un retour détaillé critère par critère.</p></div>
+<div class="card"><div class="grid2">
+<div><label>Votre CV</label><div class="file"><input type="file" id="cvFile" accept=".pdf,.txt"> PDF ou texte</div>
+<textarea id="cvText" placeholder="… ou collez le contenu de votre CV ici"></textarea></div>
+<div><label>Offre d'emploi ou de stage</label><textarea id="jobText" style="min-height:262px" placeholder="Collez l'offre complète : missions, profil recherché, compétences requises"></textarea></div></div>
+<div class="opts">
+<div><label>Langue</label><select id="lang"><option value="fr">Français</option><option value="en">English</option><option value="ar">العربية</option></select></div>
+<div><label>Type d'entretien</label><select id="mode"><option value="technique">Technique</option><option value="RH">RH</option><option value="stage PFE">Stage PFE</option></select></div>
+<div><label>Style du recruteur</label><select id="persona"><option value="bienveillant">Bienveillant</option><option value="neutre">Neutre</option><option value="strict">Strict</option></select></div>
+<div><label>Nombre de questions</label><input type="number" id="nq" min="3" max="10" value="6"></div></div>
+<button id="start">Lancer l'entretien</button><div id="setupErr" class="err hide"></div></div>
+</section>
+
+<!-- 2. ENTRETIEN -->
+<section id="interview" class="hide">
+<div class="layout">
+<div class="card"><div class="topline"><span id="qcount">Question 1</span><span id="timer">00:00</span></div>
+<div class="bar"><i id="prog" style="width:0"></i></div>
+<div class="chat" id="chat" style="margin-top:16px" aria-live="polite"></div>
+<div class="reply" id="reply"><textarea id="ans" placeholder="Écrivez votre réponse comme si vous parliez au recruteur…"></textarea>
+<div class="row"><button class="ghost mic" id="mic" title="Dicter la réponse">Dicter</button><span class="sp" id="micInfo" style="color:var(--mute);font-size:13px"></span><button id="send">Envoyer la réponse</button></div></div>
+<div id="ivErr" class="err hide"></div>
+<div id="finish" class="hide row"><span class="sp"></span><button id="toReport">Voir mon bilan</button></div></div>
+<div>
+<div class="card" style="margin-bottom:20px"><h3>Adéquation CV / poste</h3><p id="gapSum" style="color:var(--mute);margin:6px 0 12px"></p>
+<div class="tags" id="gapTags"></div></div>
+<div class="card"><h3>Retour sur votre dernière réponse</h3><div id="fb"><div class="empty">Le détail de l'évaluation apparaîtra ici après votre première réponse.</div></div></div>
+</div></div></section>
+
+<!-- 3. BILAN -->
+<section id="report" class="hide"><div id="repBody" class="card"></div>
+<div class="row noprint" style="margin-top:16px"><button onclick="window.print()">Exporter en PDF</button><button class="ghost" onclick="location.reload()">Nouvel entretien</button></div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LABELS_FR={relevance:'Pertinence',accuracy:'Exactitude technique',structure:'Structure',examples:'Exemples concrets',communication:'Communication'};
+const LABELS_AR={relevance:'الملاءمة',accuracy:'الدقة التقنية',structure:'البنية',examples:'أمثلة ملموسة',communication:'التواصل'};
+let LABELS=LABELS_FR;
+let SID=null,t0=0,tick=null,LANG='fr';
+const colorOf=s=>s>=4?'var(--ok)':s>=3?'var(--warn)':'var(--bad)';
+function step(n){['setup','interview','report'].forEach((k,i)=>{$(k).classList.toggle('hide',i!=n);$('s'+(i+1)).classList.toggle('on',i==n)});window.scrollTo(0,0)}
+function busy(b,on,txt){b.disabled=on;b.dataset.t=b.dataset.t||b.textContent;b.innerHTML=on?'<span class="spin"></span>'+txt:b.dataset.t}
+function errText(j,status){
+  const d=j.detail;
+  if(Array.isArray(d)){const F={job_text:"l'offre d'emploi",cv_text:"le CV",cv_file:"le CV",answer:"la réponse"};
+    return d.map(x=>{const f=F[(x.loc||[]).slice(-1)[0]];return f?(x.type==='missing'?'Veuillez renseigner '+f+'.':'Le champ « '+f+' » est invalide.'):(x.msg||'Données invalides.')}).join(' ')}
+  if(typeof d==='string'){
+    if(/429|rate.?limit/i.test(d))return "Limite de requêtes atteinte chez le fournisseur du modèle. Patientez environ une minute, puis réessayez.";
+    if(/401|invalid api key|incorrect api key/i.test(d))return "Clé API refusée. Vérifiez OPENAI_API_KEY dans le fichier .env, puis relancez le serveur.";
+    if(/10061|refused|connect/i.test(d))return "Impossible de joindre le modèle de langage. Vérifiez qu'Ollama est lancé ou que votre connexion internet fonctionne.";
+    if(/404|not found|does not exist/i.test(d))return "Le modèle configuré est introuvable. Vérifiez la valeur de LLM_MODEL dans le fichier .env.";
+    return d}
+  return status>=500?"Le serveur a rencontré un problème. Réessayez dans un instant.":"Une erreur inattendue est survenue."}
+async function api(url,opt){let r;
+  try{r=await fetch(url,opt)}catch(_){const e=new Error("Le serveur ne répond pas. Vérifiez qu'il est bien lancé (uvicorn), puis réessayez.");e.status=0;throw e}
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok){const e=new Error(errText(j,r.status));e.status=r.status;throw e}return j}
+function showErr(id,e){
+  const T={0:'Connexion impossible',400:'Vérifiez votre saisie',422:'Vérifiez votre saisie',404:'Session introuvable',502:'Le modèle de langage ne répond pas'};
+  const el=$(id);
+  el.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><div><b>'+esc(T[e.status]||'Une erreur est survenue')+'</b>'+esc(e.message)+'</div><button class="x" aria-label="Fermer l\'alerte" onclick="this.parentNode.classList.add(\'hide\')">×</button>';
+  el.setAttribute('role','alert');el.classList.remove('hide')}
+const bad=(m)=>Object.assign(new Error(m),{status:400});
+function msg(who,text,label){const d=document.createElement('div');d.className='msg '+who;d.innerHTML='<small>'+esc(label)+'</small>'+esc(text);$('chat').appendChild(d);$('chat').scrollTop=1e9}
+function showQ(q){$('qcount').textContent='Question '+q.index+' sur '+q.total+(q.follow_up?' (relance)':'');$('prog').style.width=((q.index-1)/q.total*100)+'%';msg('r',q.text,'Recruteur · '+q.type)}
+
+$('start').onclick=async()=>{
+  const f=$('cvFile').files[0];
+  if(!f&&$('cvText').value.trim().length<50){showErr('setupErr',bad('Ajoutez votre CV : importez un fichier PDF ou collez son texte dans la zone prévue.'));$('cvText').focus();return}
+  if($('jobText').value.trim().length<50){showErr('setupErr',bad("L'offre est vide ou trop courte : collez l'annonce complète (missions, profil recherché, compétences)."));$('jobText').focus();return}
+  const fd=new FormData();if(f)fd.append('cv_file',f);
+  fd.append('cv_text',$('cvText').value);fd.append('job_text',$('jobText').value);
+  fd.append('language',LANG=$('lang').value);LABELS=LANG==='ar'?LABELS_AR:LABELS_FR;
+  document.body.classList.toggle('ar',LANG==='ar');
+  if(LANG==='ar')$('ans').placeholder='اكتب إجابتك هنا كما لو كنت تتحدث إلى المُحاور…';fd.append('mode',$('mode').value);fd.append('persona',$('persona').value);fd.append('n_questions',$('nq').value);
+  $('setupErr').classList.add('hide');busy($('start'),true,'Analyse du CV et de l\'offre…');
+  try{const d=await api('/api/session',{method:'POST',body:fd});SID=d.session_id;
+    $('gapSum').textContent=d.gap.summary;
+    $('gapTags').innerHTML=d.gap.matched.map(x=>'<span class="tag ok">'+esc(x)+'</span>').join('')+d.gap.missing.map(x=>'<span class="tag miss">'+esc(x)+'</span>').join('');
+    step(1);showQ(d.question);t0=Date.now();tick=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1e3);$('timer').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000);
+  }catch(e){showErr('setupErr',e)}
+  busy($('start'),false)};
+
+function renderFb(ev){
+  $('fb').innerHTML=Object.keys(LABELS).map(k=>{const c=ev[k];return '<div class="crit"><div class="h"><span>'+LABELS[k]+'</span><span style="color:'+colorOf(c.score)+'">'+c.score+'/5</span></div><div class="bar"><i style="width:'+c.score*20+'%;background:'+colorOf(c.score)+'"></i></div><p>'+esc(c.justification)+'</p><p><b>À améliorer :</b> '+esc(c.suggestion)+'</p></div>'}).join('')
+  +'<div class="model"><b>Exemple de meilleure réponse</b><br>'+esc(ev.better_answer)+'</div>'}
+
+$('ans').addEventListener('input',()=>{$('ans').classList.remove('invalid');if($('ans').value.trim())$('ivErr').classList.add('hide')});
+let shownN=-1;
+async function pollEval(n){
+  $('fb').innerHTML='<div class="empty"><span class="spin" style="border-color:#14213D33;border-top-color:#2547D0"></span>Évaluation de votre réponse en cours…<br>Vous pouvez poursuivre l\'entretien.</div>';
+  while(true){
+    await new Promise(r=>setTimeout(r,1500));
+    try{const r=await api('/api/eval/'+SID+'/'+n);
+      if(r.ready){if(n>=shownN){shownN=n;renderFb(r.evaluation)}return}
+    }catch(e){$('fb').innerHTML='<div class="err" id="fbErr"></div>';showErr('fbErr',e);return}
+  }}
+
+$('send').onclick=async()=>{
+  const a=$('ans').value.trim();
+  if(a.length<3){showErr('ivErr',bad("Votre réponse est vide. Écrivez-la dans la zone de texte ou utilisez le bouton « Dicter » avant de l'envoyer."));$('ans').classList.add('invalid');$('ans').focus();return}
+  $('ans').classList.remove('invalid');$('ivErr').classList.add('hide');
+  busy($('send'),true,'Envoi…');
+  try{const d=await api('/api/answer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:SID,answer:a})});
+    msg('u',a,'Vous');$('ans').value='';pollEval(d.index);
+    if(d.done){clearInterval(tick);$('prog').style.width='100%';$('reply').classList.add('hide');$('finish').classList.remove('hide');msg('r','L\'entretien est terminé. Merci ! Consultez votre bilan complet.','Recruteur')}
+    else showQ(d.question);
+  }catch(e){showErr('ivErr',e)}
+  busy($('send'),false)};
+
+// Dictée vocale (Whisper côté serveur)
+let rec=null,chunks=[];
+$('mic').onclick=async()=>{
+  if(rec){rec.stop();return}
+  try{const st=await navigator.mediaDevices.getUserMedia({audio:true});rec=new MediaRecorder(st);chunks=[];
+    rec.ondataavailable=e=>chunks.push(e.data);
+    rec.onstop=async()=>{st.getTracks().forEach(t=>t.stop());rec=null;$('mic').classList.remove('rec');$('mic').textContent='Dicter';$('micInfo').textContent='Transcription…';
+      const fd=new FormData();fd.append('audio',new Blob(chunks,{type:'audio/webm'}),'a.webm');fd.append('language',LANG);
+      try{const r=await api('/api/transcribe',{method:'POST',body:fd});$('ans').value=($('ans').value+' '+r.text).trim();$('micInfo').textContent=''}
+      catch(e){$('micInfo').textContent=e.message}};
+    rec.start();$('mic').classList.add('rec');$('mic').textContent='Arrêter';$('micInfo').textContent='Enregistrement…'
+  }catch(e){$('micInfo').textContent='Micro inaccessible.'}};
+
+function radar(av){
+  const ks=Object.keys(LABELS),C=150,R=100,pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/ks.length;return[C+r*Math.cos(a),C+r*Math.sin(a)]};
+  let g='';[1,2,3,4,5].forEach(l=>g+='<polygon points="'+ks.map((_,i)=>pt(i,R*l/5).join(',')).join(' ')+'" fill="none" stroke="#DCE1EB"/>');
+  const poly=ks.map((k,i)=>pt(i,R*av[k]/5).join(',')).join(' ');
+  const lab=ks.map((k,i)=>{const[x,y]=pt(i,R+26);return '<text x="'+x+'" y="'+y+'" font-size="11" text-anchor="middle" fill="#5B6780">'+LABELS[k]+'</text>'}).join('');
+  return '<svg viewBox="0 0 300 300" width="260" role="img" aria-label="Radar des compétences">'+g+'<polygon points="'+poly+'" fill="#2547D033" stroke="#2547D0" stroke-width="2"/>'+lab+'</svg>'}
+
+$('toReport').onclick=async()=>{
+  busy($('toReport'),true,'Rédaction du bilan…');
+  try{const r=await api('/api/report/'+SID);const t=r.text;
+    $('repBody').innerHTML='<div class="hero"><div style="text-align:center">'+radar(r.averages)+'</div><div><h2>Votre bilan d\'entretien</h2><div class="score" style="color:'+colorOf(r.overall/20)+'">'+r.overall+'<small> / 100</small></div><p>'+esc(t.summary)+'</p></div></div>'
+    +'<div class="grid2" style="margin-top:26px"><div><h3>Points forts</h3><ul class="clean">'+t.strengths.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div><div><h3>Axes d\'amélioration</h3><ul class="clean">'+t.improvements.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div></div>'
+    +'<h3 style="margin-top:26px">Plan d\'action</h3><ol class="clean">'+t.action_plan.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>'
+    +'<h3 style="margin:26px 0 4px">Détail par question</h3>'+r.log.map((e,i)=>'<details><summary>'+(i+1)+'. '+esc(e.question.text)+'</summary><p><b>Votre réponse :</b> '+esc(e.answer)+'</p>'
+      +Object.keys(LABELS).map(k=>'<p><b>'+LABELS[k]+' ('+e.evaluation[k].score+'/5) :</b> '+esc(e.evaluation[k].justification)+' <i>'+esc(e.evaluation[k].suggestion)+'</i></p>').join('')
+      +'<div class="model"><b>Meilleure réponse</b><br>'+esc(e.evaluation.better_answer)+'</div></details>').join('');
+    step(2)}catch(e){showErr('ivErr',e)}
+  busy($('toReport'),false)};
+</script>
+</body></html>
